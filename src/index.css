@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-forest-950: #0a2917;
+  --color-forest-900: #113b22;
+  --color-forest-800: #14532d;
+  --color-forest-700: #166534;
+  --color-forest-600: #15803d;
+  --color-forest-500: #22c55e;
+  --color-mint-50: #f4faf5;
+  --color-mint-100: #e7f6ea;
+  --color-mint-200: #d1edd6;
+  --color-harvest-100: #fef9c3;
+  --color-harvest-300: #fde047;
+  --color-harvest-500: #eab308;
+  --color-harvest-700: #a16207;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth compositor-only animations for the active microphone ring and wave bars */
+@keyframes agrimitra-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes agrimitra-wave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-ring-animate {
+  animation: agrimitra-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.voice-ring-animate-delayed {
+  animation: agrimitra-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+.voice-wave-bar {
+  transform-origin: center;
+  animation: agrimitra-wave 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ring-animate,
+  .voice-ring-animate-delayed,
+  .voice-wave-bar {
+    animation: none;
+  }
+}
+
+/* Subtle scrollbar for workspace feeds */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8dbc9;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ec0a2;
+}

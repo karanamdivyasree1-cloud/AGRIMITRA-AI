@@ -1,0 +1,6 @@
+{
+  "name": "AgriMitra AI",
+  "description": "Voice-only multi-agent smart farming platform in Telugu and English for Indian farmers — featuring crop diagnosis, farmer marketplace, government schemes, live weather, and irrigation planning.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
